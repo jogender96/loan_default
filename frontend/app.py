@@ -6,7 +6,8 @@ import requests
 import streamlit as st
 
 # ---------------- Config ----------------
-API_URL = os.getenv("API_URL", "https://onrender.com").rstrip("/")
+API_URL = os.getenv("API_URL", "https://loan-default-backend-uzoh.onrender.com"
+).rstrip("/")
 TIMEOUT = 60
 
 FALLBACK_OPTIONS = {
