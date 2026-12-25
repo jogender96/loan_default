@@ -6,8 +6,8 @@ import requests
 import streamlit as st
 
 # ---------------- Config ----------------
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
-TIMEOUT = 15
+API_URL = os.getenv("API_URL", "https://onrender.com").rstrip("/")
+TIMEOUT = 60
 
 FALLBACK_OPTIONS = {
     "home_ownership": ["MORTGAGE", "OTHER", "OWN", "RENT"],
@@ -40,7 +40,7 @@ def get_health():
 @st.cache_data(ttl=60)
 def get_options():
     try:
-        r = requests.get(f"{API_URL}/options", timeout=3)
+        r = requests.get(f"{API_URL}/options", timeout=60)
         r.raise_for_status()
         return r.json()
     except requests.exceptions.RequestException:
