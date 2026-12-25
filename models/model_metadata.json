@@ -1,0 +1,74 @@
+{
+    "model_name": "Logistic Regression",
+    "threshold": 0.45,
+    "input_columns": [
+        "loan_amount",
+        "term_months",
+        "interest_rate",
+        "monthly_installment",
+        "home_ownership",
+        "income_verification",
+        "loan_purpose",
+        "loan_to_income_ratio",
+        "payment_to_income_ratio",
+        "annual_log"
+    ],
+    "numerical_columns": [
+        "loan_amount",
+        "term_months",
+        "interest_rate",
+        "monthly_installment",
+        "loan_to_income_ratio",
+        "payment_to_income_ratio",
+        "annual_log"
+    ],
+    "categorical_columns": [
+        "home_ownership",
+        "income_verification",
+        "loan_purpose"
+    ],
+    "categories": {
+        "home_ownership": [
+            "MORTGAGE",
+            "OTHER",
+            "OWN",
+            "RENT"
+        ],
+        "income_verification": [
+            "Not Verified",
+            "Source Verified",
+            "Verified"
+        ],
+        "loan_purpose": [
+            "car",
+            "credit_card",
+            "debt_consolidation",
+            "educational",
+            "home_improvement",
+            "house",
+            "major_purchase",
+            "medical",
+            "moving",
+            "other",
+            "renewable_energy",
+            "small_business",
+            "vacation",
+            "wedding"
+        ]
+    },
+    "target": "is_default (1 = default, 0 = fully paid)",
+    "test_metrics": {
+        "roc_auc": 0.7043,
+        "pr_auc": 0.2917,
+        "precision": 0.2197,
+        "recall": 0.7164,
+        "f1": 0.3363,
+        "confusion_matrix": {
+            "tn": 3728,
+            "fp": 2863,
+            "fn": 319,
+            "tp": 806
+        }
+    },
+    "trained_on": "2026-12-23"
+}
